@@ -1470,6 +1470,29 @@ html,body{background:var(--lb)}
 .fmc{display:block!important;margin:0!important;padding:0!important}.fmc a{display:flex!important;align-items:center;min-height:44px;padding:0!important;background:none!important;border:0!important;font-size:14.5px!important;font-weight:500;color:#0b2233!important;white-space:nowrap;text-decoration:none}
 @media (max-width:1100px){.mbx{height:42px!important;padding:0 6px 0 17px!important;gap:10px!important;border-color:color-mix(in srgb,currentColor 34%,transparent)!important}.mbx[aria-expanded=true]{background:transparent!important;color:inherit!important;border-color:color-mix(in srgb,currentColor 34%,transparent)!important}
  .mbx i{width:30px!important;height:30px!important;border-radius:50%;background:color-mix(in srgb,currentColor 13%,transparent)}.mbx i:before,.mbx i:after{left:9px!important;right:9px!important}.mbx i:before{top:12px!important}.mbx i:after{top:17px!important}.mbx[aria-expanded=true] i:before,.mbx[aria-expanded=true] i:after{top:14.5px!important}}
+
+@media (max-width:760px){.ns{height:calc(470*var(--vh))!important}}
+
+/* phones: cards to swipe, tap or step through */
+.swp,.mbw{display:none}
+@media (max-width:760px){
+ .hasdk{height:auto!important;min-height:0!important}.hasdk>:not(.swp):not(.whh){display:none!important}
+ .swp{display:block;overflow-x:clip;padding:78px 0 74px;color:#0b2233}.wh .swp{padding:44px 0 74px}.dkd{color:#fbf7f0;background:#0b2233}
+ .swp h2{font:400 13vw/.97 "Newsreader",Georgia,serif;letter-spacing:-.05em;padding:0 20px;margin:0 0 24px}.swp h2 em{display:block;font-style:italic;color:#a8854f}.dkd h2 em{color:#d8c4a2}.dkt{padding:0 20px;margin:-8px 0 24px;font-size:16px;line-height:1.6;color:#5b6873}.dkd .dkt{color:rgba(251,247,240,.74)}
+ .dkw{margin:0 20px 18px;font:400 32vw/.8 "Newsreader",Georgia,serif;letter-spacing:-.06em;padding-bottom:.06em;background:url(assets/media/bridge-j.webp) 50% 62%/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
+ .dkp{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 20px;margin-bottom:18px;overscroll-behavior-x:contain}.dkp::-webkit-scrollbar,.dkr::-webkit-scrollbar{display:none}
+ .dkp button{all:unset;box-sizing:border-box;flex:none;cursor:pointer;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:99px;border:1px solid rgba(11,34,51,.28);font-size:15px;font-weight:500;color:inherit;transition:background .3s,color .3s,border-color .3s;-webkit-tap-highlight-color:transparent}.dkp button.on{background:#0b2233;border-color:#0b2233;color:#fbf7f0}
+ .dkd .dkp button{border-color:rgba(251,247,240,.34)}.dkd .dkp button.on{background:#d8c4a2;border-color:#d8c4a2;color:#0b2233}
+ .dkr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+ .dkc{flex:0 0 81vw;scroll-snap-align:start;scroll-snap-stop:always}.dkm{all:unset;display:block;position:relative;width:100%;aspect-ratio:1/1.1;overflow:hidden;background:rgba(120,130,140,.2);cursor:default}button.dkm{cursor:pointer}.dkm img,.dkm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+ .dkc h3{margin-top:18px;font:400 28px/1.08 "Newsreader",Georgia,serif;letter-spacing:-.035em;color:inherit;text-wrap:balance}.dkc p{margin-top:9px;font-size:16px;line-height:1.55;color:#5b6873;max-width:32ch}.dkd .dkc p{color:rgba(251,247,240,.74)}
+ .dkpl{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:#fbf7f0;color:#0b2233;display:grid;place-items:center}.dkpl svg{width:18px;height:18px;margin-left:3px}
+ .dkf{display:flex;align-items:center;gap:10px;padding:0 20px;margin-top:24px}.dkf span{flex:1;font-size:16px;color:#5b6873}.dkf span b{font-weight:500;color:#0b2233}.dkd .dkf span{color:rgba(251,247,240,.7)}.dkd .dkf span b{color:#fbf7f0}
+ .dkb{all:unset;box-sizing:border-box;cursor:pointer;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(11,34,51,.3);color:inherit;transition:opacity .3s,background .3s;-webkit-tap-highlight-color:transparent}.dkb svg{width:16px;height:16px}.dkb:not(.nx) svg{transform:scaleX(-1)}.dkb.nx{background:#0b2233;border-color:#0b2233;color:#fbf7f0}.dkd .dkb{border-color:rgba(251,247,240,.36)}.dkd .dkb.nx{background:#d8c4a2;border-color:#d8c4a2;color:#0b2233}.dkb:disabled{opacity:.28;cursor:default}
+ .swp button:focus-visible{outline:2px solid #a8854f;outline-offset:3px}
+ .swp .dkgo{display:flex;align-items:center;justify-content:space-between;margin:26px 20px 0;height:58px;padding:0 7px 0 24px;border-radius:99px;background:#d8c4a2;color:#0b2233;border:0;width:calc(100% - 40px);font:500 16px/1 "Switzer",sans-serif;cursor:pointer}.dkgo i{width:44px;height:44px;border-radius:50%;background:#0b2233;color:#fbf7f0;display:grid;place-items:center}.dkgo svg{width:14px;height:14px}
+}
+@media (max-width:1100px){.mbw{all:unset;box-sizing:border-box;cursor:pointer;display:inline-grid;place-items:center;width:42px;height:42px;margin-left:auto;margin-right:-3px;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 34%,transparent);color:inherit;flex:none;-webkit-tap-highlight-color:transparent}.rt>.mbw{margin-right:-25px}.mbw svg{width:19px;height:19px}.mbw:focus-visible{outline:2px solid #a8854f;outline-offset:3px}}
 </style>
 </head>
 <body><div class="fmv" hidden></div><div class="fm" id="fm" role="dialog" aria-label="Menu" aria-hidden="true" inert><ul><li><a href="#" data-to="h" aria-current=page>Home<i></i></a></li><li><a href="#" data-to="a">About<i></i></a></li><li><a href="#" data-to="p">Projects<i></i></a></li><li><a class="fmt" href="#" data-to="t"><span>TEA'S COURT II<small>Now selling</small></span><i></i></a></li></ul><div class="fmr"><a class="fme" href="#" data-to="e">Enquire<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 7h12M8 2l5 5-5 5"/></svg></i></a><div class="fmc"><a href="tel:+2347045585828">+234 704 558 5828</a></div></div></div>
@@ -2032,6 +2055,17 @@ html,body{background:var(--lb)}
   addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(f); }, { passive: true }); }
 </script>
 <script>
+{ // rows of cards: the names, the arrows and the count all follow the swipe
+  document.querySelectorAll('.swp').forEach(d => { const r = d.querySelector('.dkr'), c = [...d.querySelectorAll('.dkc')], t = [...d.querySelectorAll('.dkp button')], n = d.querySelector('.dkf b'), [a, b] = d.querySelectorAll('.dkb'), v = c.map(x => x.querySelector('video')), bar = d.querySelector('.dkp'); let cur = 0, seen = false, tm;
+    const play = () => v.forEach((e, i) => { if (e) seen && i === cur ? e.play().catch(() => {}) : e.pause(); });
+    const set = k => { cur = k; t.forEach((e, i) => { e.classList.toggle('on', i === k); e.setAttribute('aria-pressed', i === k); }); n.textContent = k + 1; a.disabled = !k; b.disabled = k === c.length - 1; const p = t[k]; bar.scrollTo({ left: p.offsetLeft - (bar.clientWidth - p.offsetWidth) / 2, behavior: 'smooth' }); play(); };
+    const go = k => r.scrollTo({ left: c[k].offsetLeft - c[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    t.forEach((e, i) => e.addEventListener('click', () => go(i))); a.addEventListener('click', () => go(Math.max(0, cur - 1))); b.addEventListener('click', () => go(Math.min(c.length - 1, cur + 1)));
+    r.addEventListener('scroll', () => { const w = c[1].offsetLeft - c[0].offsetLeft, end = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4, k = end ? c.length - 1 : Math.min(c.length - 1, Math.round(r.scrollLeft / w)); if (k !== cur) set(k); }, { passive: true });
+    new IntersectionObserver(e => { seen = e[0].isIntersecting; play(); }, { threshold: .2 }).observe(r); a.disabled = true; t[0].setAttribute('aria-pressed', true); });
+  const m = document.querySelector('.mbx'); if (m) { const w = document.createElement('a'); w.className = 'mbw'; w.href = 'https://wa.me/2347045585828'; w.target = '_blank'; w.rel = 'noopener'; w.setAttribute('aria-label', 'Chat with us on WhatsApp'); w.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.4a8.6 8.6 0 1 1 3.2 3.1z"/><path d="M9 8.3c-.5 3.3 3.4 7.1 6.7 6.7l.8-1.9-2.2-1.1-1 1c-1-.4-1.9-1.3-2.3-2.3l1-1L10.900 7.500z"/></svg>'; m.before(w); }
+}
+</script><script>
 // the first screen loads first; everything else is fetched in page order, ahead of the reader
 { const put = e => { if (!e.dataset.d) return; if (e.dataset.ss) e.srcset = e.dataset.ss; e.src = e.dataset.d; delete e.dataset.d; }, near = (l, f) => { const o = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { f(x.target); o.unobserve(x.target); } }), { rootMargin: '130% 60% 130% 60%' }); l.forEach(e => o.observe(e)); };
   const go = () => { const im = [...document.querySelectorAll('[data-d]')], V = [...document.querySelectorAll('video[data-l]')], bg = [...document.querySelectorAll('[style*="--p:url"]')], top = e => { const b = e.getBoundingClientRect(); return b.width ? b.top : 1e9; };
