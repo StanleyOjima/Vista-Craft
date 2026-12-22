@@ -408,6 +408,29 @@ a{color:inherit}
 .flv i{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;background:#fbf7f0;color:var(--ink);display:grid;place-items:center;box-shadow:0 20px 50px -14px rgba(7,24,37,.55);transition:transform .6s cubic-bezier(.16,1,.3,1)}.flv i svg{width:26px;height:26px;margin-left:4px}.flv:hover i{transform:scale(1.08)}
 .flx{position:fixed;inset:0;z-index:200;background:rgba(5,16,26,.96);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}.flx.on{opacity:1;visibility:visible;transition:opacity .35s}.flx video{max-width:100vw;max-height:100dvh;width:auto;height:min(100dvh,133.4vw);background:#000}.flx button{position:absolute;z-index:2;right:16px;top:16px;width:48px;height:48px;border:0;border-radius:50%;background:#fbf7f0;color:#0b2233;display:grid;place-items:center;cursor:pointer}.flx button svg{width:15px;height:15px}
 @media (max-width:760px){.flm{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:80px 0 0}.flt{display:contents}.flm h2{order:0;font-size:13.4vw;padding:0 var(--m) 28px}.flv{order:1;aspect-ratio:3/4}.flv i{width:80px;height:80px;margin:-40px}.flb{order:2;padding:26px var(--m) 64px}.flb p{font-size:16px;margin-bottom:22px}}
+
+/* amenities: the sun opens into each picture, then closes and travels on */
+.ay{position:relative;height:780vh;background:#142b45;color:#fbf7f0}
+.ay .ams{position:sticky;top:0;height:100vh;min-height:600px;overflow:hidden;background:var(--sky,#1d3a5c)}
+.ay .amh{position:absolute;z-index:3;left:var(--m);top:19vh;will-change:transform,opacity}
+.ay .amh h2{margin-top:1.4vw;font-size:8.6vw;line-height:.95;letter-spacing:-.055em}
+.ay .sun{z-index:1}
+.ay .win{position:absolute;z-index:2;right:calc(var(--m) + 3vw);top:15vh;bottom:15vh;width:min(35vw,58vh);overflow:hidden;border-radius:2px}
+.ay .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(0);will-change:clip-path,transform}
+.ay .dl{z-index:3;left:var(--m);right:auto;top:32vh;bottom:auto;height:auto;width:44vw;list-style:none}
+.ay .dl h3{font-size:max(34px,4.6vw)}.ay .dl p{margin-top:1.5vw;max-width:32ch;text-wrap:balance}
+.ay .clk{z-index:3;left:var(--m);top:auto;bottom:15vh;font-size:12.5vw}
+.ay .tks{z-index:3}
+@media(max-width:760px){
+ .ay{height:780svh;--ph:41svh;--g:8svh}.ay .ams{height:100svh;min-height:540px}
+ .ay .amh{top:104px}.ay .amh h2{font-size:16.4vw;margin-top:14px}
+ .ay .win{left:var(--m);right:var(--m);width:auto;top:92px;bottom:auto;height:var(--ph)}
+ .ay .clk{top:calc(92px + var(--ph) + var(--g));bottom:auto;font-size:19vw}
+ .ay .dl{width:auto;right:var(--m);top:calc(92px + var(--ph) + var(--g) + 14.8vw + 3.6svh)}
+ .ay .dl h3{font-size:min(8.2vw,32px);letter-spacing:-.035em}.ay .dl p{font-size:16px;line-height:1.42;margin-top:9px;max-width:30ch}
+ .ay .tks{bottom:26px}
+}
+@media(max-width:760px) and (max-height:720px){.ay{--ph:37svh;--g:6.8svh}}
 </style></head><body><div class="fmv" hidden></div><div class="fm" id="fm" role="dialog" aria-label="Menu" aria-hidden="true" inert><ul><li><a href="#" data-to="h">Home<i></i></a></li><li><a href="#" data-to="a">About<i></i></a></li><li><a href="#" data-to="p">Projects<i></i></a></li><li><a class="fmt" href="#" data-to="t" aria-current=page><span>TEA'S COURT II<small>Now selling</small></span><i></i></a></li></ul><div class="fmr"><a class="fme" href="#" data-to="e">Enquire<i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 7h12M8 2l5 5-5 5"/></svg></i></a><div class="fmc"><a href="tel:+2347045585828">+234 704 558 5828</a></div></div></div>
 
 <header class="nav dk top"><a class="lg" href="#"><img class="n" src="assets/media/logo.png" alt="Vista Craft Homes"><img class="w" src="assets/media/logo-white.png" alt=""></a>
@@ -428,10 +451,9 @@ a{color:inherit}
  <dl><div><dt>The building</dt><dd>8<small>storeys</small></dd></div><div><dt>Two bedrooms and a BQ</dt><dd>150<small>sqm</small></dd></div><div><dt>Living room, opening to a terrace</dt><dd>29<small>sqm</small></dd></div><div><dt>Prices start from</dt><dd>₦150<small>million</small></dd></div></dl>
 </section>
 <section class="flm"><div class="flt"><h2>See it <em>before it&#39;s built.</em></h2><div class="flb"><p>Two minutes inside TEA&#39;S COURT II: the arrival, the apartments, the sky maisonettes, the gym and the pool.</p><button class="go" type="button" data-film>Watch the film<i><svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5l9 5.5-9 5.5z"/></svg></i></button></div></div><button class="flv" type="button" data-film aria-label="Watch the TEA&#39;S COURT II film"><video src="assets/media/tc2-loop.mp4" poster="assets/media/tc2-loop.jpg" muted loop playsinline preload="metadata"></video><i><svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5l9 5.5-9 5.5z"/></svg></i></button></section>
-<section class="ay"><div class="ams"><i class="sun"></i>
- <div class="amh"><span class="cap">Amenities</span><h2>Everything, <em>considered.</em></h2></div>
- <div class="clk" aria-hidden="true">06:00</div><ol class="dl"><li data-h="6.0"><h3>Fully equipped gym</h3><p>Train before the city wakes up.</p></li><li data-h="7.5"><h3>Two high-speed lifts</h3><p>From your floor to the front door, without the wait.</p></li><li data-h="9.0"><h3>Co-working space</h3><p>Work from the building, not from traffic.</p></li><li data-h="11.5"><h3>Concierge</h3><p>Someone at the desk for your guests, your deliveries and the small things.</p></li><li data-h="14.0"><h3>Water treatment</h3><p>Clean, treated water throughout the building.</p></li><li data-h="16.5"><h3>Swimming pool</h3><p>The late afternoon belongs to the water.</p></li><li data-h="18.5"><h3>Secure parking</h3><p>Through a gated entrance, and home.</p></li><li data-h="20.0"><h3>EV charger</h3><p>Plug in tonight, drive tomorrow.</p></li><li data-h="23.0"><h3>24-hour power</h3><p>Whatever the grid does, your lights stay on.</p></li></ol><div class="tks"><button type="button" aria-label="Fully equipped gym"><i></i><span>Morning</span></button><button type="button" aria-label="Two high-speed lifts"><i></i><span></span></button><button type="button" aria-label="Co-working space"><i></i><span></span></button><button type="button" aria-label="Concierge"><i></i><span></span></button><button type="button" aria-label="Water treatment"><i></i><span>Afternoon</span></button><button type="button" aria-label="Swimming pool"><i></i><span></span></button><button type="button" aria-label="Secure parking"><i></i><span>Evening</span></button><button type="button" aria-label="EV charger"><i></i><span></span></button><button type="button" aria-label="24-hour power"><i></i><span>Night</span></button></div>
-</div></section>
+<section class="ay"><div class="ams"><i class="sun"></i><div class="win"><img data-n="0" src="assets/media/am-1.webp" alt="Fully equipped gym at TEA'S COURT II" style="object-position:60% 60%"><img data-n="2" src="assets/media/am-3.webp" alt="Co-working space at TEA'S COURT II" style="object-position:50% 66%"><img data-n="3" src="assets/media/am-4.webp" alt="Concierge at TEA'S COURT II" style="object-position:50% 70%"><img data-n="4" src="assets/media/am-5.webp" alt="EV charger at TEA'S COURT II" style="object-position:78% 42%"><img data-n="5" src="assets/media/am-6.webp" alt="Swimming pool at TEA'S COURT II" style="object-position:50% 80%"><img data-n="6" src="assets/media/am-7.webp" alt="Secure parking at TEA'S COURT II" style="object-position:60% 80%"><img data-n="8" src="assets/media/am-9.webp" alt="24-hour power at TEA'S COURT II" style="object-position:50% 58%"></div>
+ <div class="amh"><span class="cap">Amenities</span><h2>Everything,<br><em>considered.</em></h2></div>
+ <div class="clk" aria-hidden="true">05:00</div><ol class="dl"><li data-h="6.0"><h3>Fully equipped gym</h3><p>Train before the city wakes up.</p></li><li data-h="7.5"><h3>Two high-speed lifts</h3><p>From your floor to the front door, without the wait.</p></li><li data-h="9.0"><h3>Co-working space</h3><p>Work from the building, not from traffic.</p></li><li data-h="11.5"><h3>Concierge</h3><p>Someone at the desk for your guests, your deliveries and the small things.</p></li><li data-h="14.0"><h3>EV charger</h3><p>Plug in when you park. Leave fully charged.</p></li><li data-h="16.5"><h3>Swimming pool</h3><p>The late afternoon belongs to the water.</p></li><li data-h="18.5"><h3>Secure parking</h3><p>Through a gated entrance, and home.</p></li><li data-h="20.5"><h3>Water treatment</h3><p>Clean, treated water throughout the building.</p></li><li data-h="23.0"><h3>24-hour power</h3><p>Whatever the grid does, your lights stay on.</p></li></ol><div class="tks"><button type="button" aria-label="Fully equipped gym"><i></i><span>Morning</span></button><button type="button" aria-label="Two high-speed lifts"><i></i><span></span></button><button type="button" aria-label="Co-working space"><i></i><span></span></button><button type="button" aria-label="Concierge"><i></i><span></span></button><button type="button" aria-label="EV charger"><i></i><span>Afternoon</span></button><button type="button" aria-label="Swimming pool"><i></i><span></span></button><button type="button" aria-label="Secure parking"><i></i><span>Evening</span></button><button type="button" aria-label="Water treatment"><i></i><span></span></button><button type="button" aria-label="24-hour power"><i></i><span>Night</span></button></div></div></section>
 <section class="ri"><div class="ris"><div><span class="cap">Filmed on site</span><h2>Rising <em>in Ikate.</em></h2></div>
  <div class="rf"><div class="now"><video src="assets/media/site-film.mp4" poster="assets/media/site-film.jpg" muted loop playsinline preload="metadata"></video></div><div class="fin"><img src="assets/media/tc2-ext-5.jpg" alt="TEA'S COURT II from above, as designed"></div>
   <div class="pc"><button class="pp1" type="button" aria-label="Play or pause"><svg class="pl" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg><svg class="pa" viewBox="0 0 16 16"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button><u></u><button class="fs" type="button" aria-label="Watch full screen"><svg viewBox="0 0 16 16" style="fill:none;stroke:currentColor;stroke-width:1.5"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button></div></div>
@@ -509,22 +531,28 @@ const OFF = mob ? [-60, 46, -34, 62, -48] : [-.2, .14, -.09, .22, -.16, .1, -.22
 document.querySelectorAll('.sl i').forEach((s, i) => { if (OFF[i] === undefined) return; const o = () => mob ? OFF[i] : OFF[i] * innerHeight;
   gsap.timeline({ scrollTrigger: { trigger: '.sl', start: 'top 96%', end: mob ? 'top 30%' : 'top 22%', scrub: .5, invalidateOnRefresh: true } }).fromTo(s, { y: o, scaleX: .93 }, { y: 0, scaleX: 1.012, ease: 'power2.out' }, 0).fromTo(s.firstElementChild, { y: () => -o() * .8, scale: 1.12 }, { y: 0, scale: 1, ease: 'power2.out' }, 0); });
 gsap.from('.vs dl div', { opacity: 0, y: 26, duration: 1.2, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.vs dl', start: 'top 92%' } });
-// amenities: h is the hour of the day
-const li = [...document.querySelectorAll('.dl li')], hrs = li.map(l => +l.dataset.h), N = li.length, clk = $('.clk'), tk = [...document.querySelectorAll('.tks button')], sun = $('.sun'), ams = $('.ams');
+// amenities: h is the hour of the day; step -1 is the heading alone at dawn, then one step for each amenity
+{ const li = [...document.querySelectorAll('.dl li')], hr = li.map(l => +l.dataset.h), N = li.length, HR = n => n < 0 ? 5 : hr[n], clk = $('.clk'), tk = [...document.querySelectorAll('.tks button')], sun = $('.sun'), ams = $('.ams'), win = $('.ay .win'), im = [...document.querySelectorAll('.ay .win img')], amh = $('.amh'), TAIL = .35, U = N + TAIL;
 const SKY = [[5, '#16304d', '#274b6e', '#d79a76'], [7, '#2f6496', '#4a80b0', '#e0a981'], [10, '#2d6ca6', '#4c8abf', '#86b2d6'], [15, '#2f6ba2', '#4c86b8', '#8fb4d0'], [18, '#454c6b', '#83708a', '#dc9468'], [20, '#1d2a48', '#3a4767', '#80607a'], [23, '#071322', '#0f2439', '#25405c']];
 const mix = gsap.utils.interpolate, at = h => { let i = 0; while (i < SKY.length - 2 && h > SKY[i + 1][0]) i++; const a = SKY[i], b = SKY[i + 1], k = cl((h - a[0]) / (b[0] - a[0])); return [1, 2, 3].map(n => mix(a[n], b[n], k)); };
-const day = p => {
-  const f = p * (N - 1), i = Math.min(N - 2, Math.floor(f)), k = smooth(.25, .75, f - i), h = hrs[i] + (hrs[i + 1] - hrs[i]) * k, H = innerHeight, W = innerWidth;
-  li.forEach((l, n) => { const d = n - (i + k), gap = mob ? H * .3 : H * .27; l.style.transform = `translateY(calc(-50% + ${d * gap}px))`; l.style.opacity = mob ? cl(1 - Math.abs(d) * 1.9) : cl(1 - Math.abs(d) * .86) * (Math.abs(d) < .5 ? 1 : .5); });
-  const now = Math.round(i + k); tk.forEach((b, n) => { b.classList.toggle('on', n === now); b.classList.toggle('dn', n <= now); });
+let P = 0;
+const day = p => { P = p; const mb = innerWidth <= 760, H = ams.offsetHeight, W = ams.offsetWidth;
+  const f = Math.min(N - 1, p * U - 1), i = Math.min(N - 2, Math.floor(f)), k = smooth(.2, .8, f - i), h = HR(i) + (HR(i + 1) - HR(i)) * k, x = i + k;
+  li.forEach((l, n) => { const d = n - x, o = cl(1 - Math.abs(d) * 2.6); l.style.transform = `translateY(${d * (mb ? 44 : H * .12)}px)`; l.style.opacity = o; l.style.visibility = o ? 'visible' : 'hidden'; });
+  amh.style.opacity = cl(1 - (x + 1) * 2.4); amh.style.transform = `translateY(${-(x + 1) * H * .16}px)`; const c0 = cl((x + 1) * 2.6 - 1.2); clk.style.opacity = c0; tk[0].parentNode.style.opacity = c0;
+  const now = Math.max(0, Math.round(x)); tk.forEach((b, n) => { b.classList.toggle('on', n === now); b.classList.toggle('dn', n <= now); });
   { const g = now >= 8 ? 8 : now >= 6 ? 6 : now >= 4 ? 4 : 0; tk.forEach((b, n) => b.classList.toggle('gp', n === g)); }
-  const m = Math.round(h * 60 / 5) * 5; clk.textContent = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  const m = Math.round(h * 12) * 5; clk.textContent = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   const c = at(h); ams.style.setProperty('--sky', `linear-gradient(${c[0]},${c[1]} 55%,${c[2]})`);
-  const s = (h - 5.2) / 14.2, night = h > 19.4, a = night ? (h - 19.4) / 7 : s; // sun crosses the page; the moon follows
-  sun.style.transform = `translate(${W * (mob ? .88 : night || a < .5 ? .405 : .955)}px,${H * (1.02 - Math.sin(Math.PI * cl(a)) * (night ? .8 : 1.2))}px) scale(${night ? .62 : 1})`; sun.style.setProperty('--sun', night ? '#dfe6ee' : mix('#ffd08a', '#fff3d6', Math.sin(Math.PI * cl(s))));
-};
-tk.forEach((b, n) => b.addEventListener('click', () => lenis.scrollTo($('.ay').offsetTop + ($('.ay').offsetHeight - innerHeight) * n / (N - 1), { duration: 1.4 })));
-day(0); ScrollTrigger.create({ trigger: '.ay', start: 'top top', end: 'bottom bottom', scrub: .4, onUpdate: s => day(s.progress) });
+  // the sun crosses the space the pictures use, so each picture opens out of it
+  const s = (h - 5.2) / 14.2, night = h > 19.4, a = night ? (h - 19.4) / 7 : s, L = win.offsetLeft, T = win.offsetTop, w = win.offsetWidth, q = win.offsetHeight, rise = cl(x + 1);
+  const sx = L + w * (.2 + .6 * cl(a)), sy = T + q * (.84 - .6 * Math.sin(Math.PI * cl(a))) + (1 - rise) * H * (mb ? .24 : .12), sz = night ? .62 : 1, r0 = sun.offsetWidth / 2 * sz;
+  sun.style.transform = `translate(${sx}px,${sy}px) scale(${sz})`; sun.style.setProperty('--sun', night ? '#dfe6ee' : mix('#ffd08a', '#fff3d6', Math.sin(Math.PI * cl(s))));
+  const lx = sx - L, ly = sy - T, big = Math.hypot(Math.max(lx, w - lx), Math.max(ly, q - ly)) + 4; let cover = 0;
+  im.forEach(e => { const v = smooth(.46, .12, Math.abs(e.dataset.n - x)); e.style.clipPath = v > .001 ? `circle(${r0 * .96 * cl(v * 8) + (big - r0) * v * v}px at ${lx}px ${ly}px)` : 'circle(0px)'; e.style.transform = `scale(${1.1 - .08 * v})`; e.style.transformOrigin = `${lx}px ${ly}px`; cover = Math.max(cover, v); });
+  sun.style.opacity = .92 * (1 - smooth(.3, .7, cover)); };
+tk.forEach((b, n) => b.addEventListener('click', () => lenis.scrollTo($('.ay').offsetTop + ($('.ay').offsetHeight - innerHeight) * Math.min(1, (n + 1.02) / U), { duration: 1.4 })));
+day(0); ScrollTrigger.create({ trigger: '.ay', start: 'top top', end: 'bottom bottom', scrub: .4, onUpdate: s => day(s.progress) }); addEventListener('resize', () => day(P)); }
 // rising
 const rv = $('.rf video'), pc = $('.pc'), lb = $('.lb'), lbv = $('.lb video'); let held = false;
 const auto = (v, el) => new IntersectionObserver(e => e[0].isIntersecting && !(v === rv && held) ? v.play().catch(() => {}) : v.pause(), { threshold: .15 }).observe(el || v);
