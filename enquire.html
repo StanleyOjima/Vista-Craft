@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>history.scrollRestoration="manual";document.documentElement.className+=" wait";setTimeout(function(){document.documentElement.classList.remove("wait")},6000)</script><style>html.wait{background:#7ea9cf!important}html.wait body{opacity:0}</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquire | Vista Craft Homes</title><meta name="description" content="Ask about available homes, book a site visit or join the list for our next release in Lekki, Lagos."><meta property="og:title" content="Enquire | Vista Craft Homes"><meta property="og:description" content="Ask about available homes, book a site visit or join the list for our next release in Lekki, Lagos."><meta property="og:image" content="assets/media/domus-real.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="assets/icon.png"><meta name="theme-color" content="#0b2233">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>history.scrollRestoration="manual";document.documentElement.className+=" wait";setTimeout(function(){document.documentElement.classList.remove("wait")},6000)</script><style>html.wait{background:#7ea9cf!important}html.wait body{opacity:0}html.wait section~section *,html.wait section~section *:before,html.wait section~section *:after,html.wait [style*="--p:"] *{background-image:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquire | Vista Craft Homes</title><meta name="description" content="Ask about available homes, book a site visit or join the list for our next release in Lekki, Lagos."><meta property="og:title" content="Enquire | Vista Craft Homes"><meta property="og:description" content="Ask about available homes, book a site visit or join the list for our next release in Lekki, Lagos."><meta property="og:image" content="assets/media/og-home-b.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="assets/icon.png"><meta name="theme-color" content="#0b2233">
 <link rel="stylesheet" href="assets/fonts-5d8e34b8.css">
 <link rel="stylesheet" href="assets/fonts-c0d34a89.css">
 <style>
@@ -351,7 +351,7 @@ document.querySelectorAll('.el input').forEach(x => x.addEventListener('input', 
 <script>
 // show the page once the first picture and the fonts are ready; the opening starts from there
 { const d = document.documentElement, G = window.gsap; if (d.classList.contains('wait')) { G && G.globalTimeline.pause(); scrollTo(0, 0);
-  const im = [...document.images].filter(i => i.loading !== 'lazy' && i.getBoundingClientRect().top < innerHeight).slice(0, 8).map(i => i.decode().catch(() => {}));
+  const im = [...document.images].filter(i => i.loading !== 'lazy' && i.getBoundingClientRect().width && i.getBoundingClientRect().top < innerHeight && !i.dataset.d).slice(0, 8).map(i => i.decode().catch(() => {}));
   Promise.race([Promise.all([document.fonts.ready, ...im]), new Promise(r => setTimeout(r, 2600))]).then(() => { dispatchEvent(new Event('resize')); requestAnimationFrame(() => { d.classList.remove('wait'); G && G.globalTimeline.resume(); }); }); } }
 </script>
 <script>
@@ -360,4 +360,14 @@ document.querySelectorAll('.el input').forEach(x => x.addEventListener('input', 
   const f = () => { q = 0; E.forEach(e => { const r = e.getBoundingClientRect(), o = r.bottom < 0 || r.top > innerHeight ? 1 : Math.max(0, Math.min(1, (r.top - (sm ? 26 : 34)) / (sm ? 40 : 46))); const v = o < 1 ? 'opacity(' + o.toFixed(2) + ')' : ''; if (e._f !== v) { e.style.filter = v; e._f = v; } }); };
   addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(f); }, { passive: true }); }
 </script>
-</body></html>
+<script>
+// the first screen loads first; everything else is fetched in page order, ahead of the reader
+{ const put = e => { if (!e.dataset.d) return; if (e.dataset.ss) e.srcset = e.dataset.ss; e.src = e.dataset.d; delete e.dataset.d; }, near = (l, f) => { const o = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { f(x.target); o.unobserve(x.target); } }), { rootMargin: '130% 60% 130% 60%' }); l.forEach(e => o.observe(e)); };
+  const go = () => { const im = [...document.querySelectorAll('[data-d]')], V = [...document.querySelectorAll('video[data-l]')], bg = [...document.querySelectorAll('[style*="--p:url"]')], top = e => { const b = e.getBoundingClientRect(); return b.width ? b.top : 1e9; };
+    document.querySelectorAll('video[data-po]').forEach(v => v.poster = v.dataset.po);
+    const hero = document.querySelector('section'); im.filter(e => hero.contains(e)).forEach(put);
+    const Q = [...im.map(e => [e, top(e)]), ...bg.map(e => [(e.getAttribute('style').match(/--p:url\(([^)]+)\)/) || [])[1], top(e)])].sort((a, b) => a[1] - b[1]).map(e => e[0]); let n = 0;
+    const next = () => { const e = Q[n++]; if (!e) return; const i = new Image(), done = () => setTimeout(next, 0); i.onload = i.onerror = () => { if (typeof e !== 'string') put(e); done(); }; if (typeof e === 'string') i.src = e; else if (!e.dataset.d) done(); else { if (e.dataset.ss) { i.sizes = e.sizes; i.srcset = e.dataset.ss; } i.src = e.dataset.d; } }; next(); next(); next();
+    near(im, put); near(V, v => v.preload = 'auto'); const pl = new IntersectionObserver(L => L.forEach(x => x.isIntersecting ? x.target.play().catch(() => {}) : x.target.pause()), { rootMargin: '20%' }); V.filter(v => 'a' in v.dataset).forEach(v => pl.observe(v)); };
+  const w = () => document.documentElement.classList.contains('wait') ? setTimeout(w, 50) : setTimeout(go, 120); w(); }
+</script></body></html>
