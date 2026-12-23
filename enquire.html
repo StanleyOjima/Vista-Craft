@@ -334,7 +334,7 @@ a{color:inherit}
   <div class="q-fin q-fin2">
   <div class="q-fcols">
    <div><h4>Explore</h4><a href="#">Home</a><a href="#">About</a><a href="#">Projects</a><a href="#">Enquire</a></div>
-   <div><h4>Developments</h4><a href="#">Project Domus</a><a href="#">TEA'S COURT II <small>Now selling</small></a><a href="#">Project Kucaro</a><a href="#">TEA'S COURT I</a></div>
+   <div><h4>Developments</h4><a href="#">Project Domus</a><a href="#">Project Kucaro</a><a href="#">TEA'S COURT I</a><a href="#">TEA'S COURT II <small>Now selling</small></a></div>
    <div><h4>Visit</h4><p>Odum Street, Seagate Estate, <br>Ikate, Lekki, Lagos</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Odum%20Street%2C%20Seagate%20Estate%2C%20Ikate%2C%20Lekki%2C%20Lagos" target="_blank" rel="noopener" class="q-dir">Get directions</a></div>
    <div><h4>Talk to us</h4><a href="tel:+2347045585828">+234 704 558 5828</a><a href="mailto:contact@vistacrafthomes.com">contact@vistacrafthomes.com</a></div>
   </div>
@@ -391,12 +391,12 @@ document.querySelectorAll('.el input').forEach(x => x.addEventListener('input', 
 </script>
 <script>
 { // rows of cards: the names, the arrows and the count all follow the swipe
-  document.querySelectorAll('.swp').forEach(d => { const r = d.querySelector('.dkr'), c = [...d.querySelectorAll('.dkc')], t = [...d.querySelectorAll('.dkp button')], n = d.querySelector('.dkf b'), [a, b] = d.querySelectorAll('.dkb'), v = c.map(x => x.querySelector('video')), bar = d.querySelector('.dkp'); let cur = 0, seen = false, tm;
+  document.querySelectorAll('.swp').forEach(d => { const r = d.querySelector('.dkr'), c = [...d.querySelectorAll('.dkc')], t = [...d.querySelectorAll('.dkp button')], n = d.querySelector('.dkf b'), [a, b] = d.querySelectorAll('.dkb'), v = c.map(x => x.querySelector('video')), bar = d.querySelector('.dkp'); let cur = 0, seen = false, tm, aim = -1;
     const play = () => v.forEach((e, i) => { if (e) seen && i === cur ? e.play().catch(() => {}) : e.pause(); });
-    const set = k => { cur = k; t.forEach((e, i) => { e.classList.toggle('on', i === k); e.setAttribute('aria-pressed', i === k); }); n.textContent = k + 1; a.disabled = !k; b.disabled = k === c.length - 1; const p = t[k]; bar.scrollTo({ left: p.offsetLeft - (bar.clientWidth - p.offsetWidth) / 2, behavior: 'smooth' }); play(); };
-    const go = k => r.scrollTo({ left: c[k].offsetLeft - c[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    const set = k => { cur = k; t.forEach((e, i) => { e.classList.toggle('on', i === k); e.setAttribute('aria-pressed', i === k); }); n.textContent = k + 1; a.disabled = !k; b.disabled = k === c.length - 1; const p = t[k]; bar.scrollTo({ left: p.offsetLeft - (bar.clientWidth - p.offsetWidth) / 2, behavior: 'smooth' }); if (aim < 0 || aim === k) play(); };
+    const go = k => { aim = k; roll(k); }, roll = k => r.scrollTo({ left: c[k].offsetLeft - c[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
     t.forEach((e, i) => e.addEventListener('click', () => go(i))); a.addEventListener('click', () => go(Math.max(0, cur - 1))); b.addEventListener('click', () => go(Math.min(c.length - 1, cur + 1)));
-    r.addEventListener('scroll', () => { const w = c[1].offsetLeft - c[0].offsetLeft, end = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4, k = end ? c.length - 1 : Math.min(c.length - 1, Math.round(r.scrollLeft / w)); if (k !== cur) set(k); }, { passive: true });
+    r.addEventListener('scroll', () => { const w = c[1].offsetLeft - c[0].offsetLeft, end = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4, k = end ? c.length - 1 : Math.min(c.length - 1, Math.round(r.scrollLeft / w)); if (k !== cur) set(k); if (k === aim) aim = -1; clearTimeout(tm); if (aim >= 0) tm = setTimeout(() => aim >= 0 && roll(aim), 180); }, { passive: true }); r.addEventListener('touchstart', () => { aim = -1; }, { passive: true });
     new IntersectionObserver(e => { seen = e[0].isIntersecting; play(); }, { threshold: .2 }).observe(r); a.disabled = true; t[0].setAttribute('aria-pressed', true); });
   const m = document.querySelector('.mbx'); if (m) { const w = document.createElement('a'); w.className = 'mbw'; w.href = 'https://wa.me/2347045585828'; w.target = '_blank'; w.rel = 'noopener'; w.setAttribute('aria-label', 'Chat with us on WhatsApp'); w.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.4a8.6 8.6 0 1 1 3.2 3.1z"/><path d="M9 8.3c-.5 3.3 3.4 7.1 6.7 6.7l.8-1.9-2.2-1.1-1 1c-1-.4-1.9-1.3-2.3-2.3l1-1L10.900 7.500z"/></svg>'; m.before(w); }
 }
